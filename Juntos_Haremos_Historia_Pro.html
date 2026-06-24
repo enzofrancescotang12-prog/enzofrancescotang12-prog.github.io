@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JUNTOS HAREMOS HISTORIA - PROMO 5TO</title>
+<style>
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#f4f7fb;color:#333}
+header{background:linear-gradient(135deg,#c8102e,#003da5);color:#fff;padding:25px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.15)}
+.logo{font-size:34px;font-weight:bold;letter-spacing:1px}
+.container{max-width:1200px;margin:auto;padding:20px}
+.card{background:#fff;border-radius:15px;padding:25px;margin:15px 0;box-shadow:0 4px 12px rgba(0,0,0,.08);border:1px solid #e1e8ed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+input,select,button{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box;font-size:15px}
+
+.btn-principal{background:#003da5;color:white;border:none;font-weight:bold;cursor:pointer;transition:all 0.2s;box-shadow:0 3px 6px rgba(0,61,165,.2)}
+.btn-principal:hover{background:#002566;transform:translateY(-1px)}
+.btn-principal:disabled{background:#ccc;box-shadow:none;cursor:not-allowed}
+
+.rank li{padding:10px;border-bottom:1px dashed #eee;font-size:16px}
+.stats{display:flex;gap:15px;flex-wrap:wrap;margin-top:10px}
+.stat{flex:1;background:#f8f9fa;padding:15px;border-radius:10px;text-align:center;border-top:4px solid #003da5}
+
+.pass-container{position:relative;display:flex;align-items:center;width:100%;margin:8px 0}
+.pass-container input{margin:0;padding-right:45px}
+.btn-eye{position:absolute;right:12px;background:none!important;color:#666;width:auto!important;padding:5px!important;margin:0!important;border:none!important;cursor:pointer;font-size:18px;z-index:10}
+
+.user-badge{background:linear-gradient(90deg,#eef6ff,#fff);padding:15px;border-radius:10px;margin-bottom:15px;border-left:6px solid #003da5;display:none;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.badge-premium{background:#fff9e6;border-left-color:#ffb300}
+label{font-size:14px;color:#555;font-weight:bold;display:block;margin-top:8px}
+
+.preview-img {max-width:100%;max-height:150px;margin-top:10px;border-radius:10px;display:none;border:2px dashed #003da5}
+
+/* Estilos de la Tienda de Útiles */
+.store-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:15px}
+.product-card{border:1px solid #e1e8ed;border-radius:10px;padding:15px;text-align:center;background:#fff;transition:transform 0.2s}
+.product-card:hover{transform:scale(1.02)}
+.tag-premium{background:#fff3cd;color:#856404;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:20px;display:inline-block;margin-bottom:5px}
+.tag-standard{background:#d4edda;color:#155724;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:20px;display:inline-block;margin-bottom:5px}
+.price-tag{color:#003da5;font-weight:bold;font-size:16px;margin:8px 0}
+
+/* Sección de Impresiones */
+.print-box{background:#f8f9fa;border-radius:10px;padding:15px;margin-top:15px;border-left:4px solid #c8102e}
+
+/* Estilos del área de Yape y Pasarela (Optimizado sin QR) */
+.yape-box {background:#742273;color:white;padding:25px 20px;border-radius:12px;margin-top:15px;text-align:center;box-shadow:0 4px 10px rgba(116,34,115,0.2)}
+.yape-number {font-size:32px;font-weight:bold;color:#fff;letter-spacing:1px;margin:10px 0;background:rgba(255,255,255,0.15);padding:8px;border-radius:8px;display:inline-block;}
+
+/* Estilos de la Bandeja de Correo Simulada (Estilo Spotify) */
+.email-container {background:#121212;color:#b3b3b3;padding:20px;border-radius:10px;margin-top:15px;display:none}
+.email-header {border-bottom:1px solid #282828;padding-bottom:10px;margin-bottom:15px}
+.email-title {color:white;font-size:18px;font-weight:bold;margin:0 0 5px 0}
+.email-body {color:#e5e5e5;line-height:1.5;font-size:14px;background:#181818;padding:15px;border-radius:8px;border-left:4px solid #1db954}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">♻ JUNTOS HAREMOS HISTORIA</div>
+<p>Reporta en Casa • Canjea Útiles Escolares • Promoción 5° de Secundaria</p>
+</header>
+
+<div class="container">
+
+<!-- Alerta de Usuario Activo -->
+<div id="userBadge" class="user-badge"></div>
+
+<div class="grid">
+    <!-- FORMULARIO DE INICIO DE SESIÓN -->
+    <div class="card" id="sessionCard">
+        <h2>🔐 Iniciar Sesión</h2>
+        <input type="email" id="loginCorreo" placeholder="Correo electrónico">
+        <div class="pass-container">
+            <input type="password" id="loginPassword" placeholder="Contraseña">
+            <button type="button" class="btn-eye" id="eyeLogin" onclick="togglePassword('loginPassword', 'eyeLogin')">👁️</button>
+        </div>
+        <button class="btn-principal" onclick="iniciarSesion()">Ingresar al Panel</button>
+    </div>
+
+    <!-- FORMULARIO DE REGISTRO -->
+    <div class="card">
+        <h2>📝 Registro de Estudiante</h2>
+        <input type="text" id="regNombre" placeholder="Nombre completo">
+        
+        <label for="regAula">Sección (5° Año):</label>
+        <select id="regAula">
+            <option value="5° SÓCRATES">5° Sócrates</option>
+            <option value="5° TALES DE MILETO">5° Tales de Mileto</option>
+            <option value="5° TOMÁS DE AQUINO">5° Tomás de Aquino</option>
+            <option value="5° FRIEDRICH NIETZSCHE">5° Friedrich Nietzsche</option>
+            <option value="5° NICOLÁS COPÉRNICO">5° Nicolás Copérnico</option>
+            <option value="5° ARISTÓTELES">5° Aristóteles</option>
+        </select>
+
+        <label for="regPlan">Plan de Suscripción Inicial:</label>
+        <select id="regPlan" onchange="evaluarPlanRegistro()">
+            <option value="ESTANDAR">Estándar (Gratis - Útiles Básicos)</option>
+            <option value="PREMIUM">Premium (S/. 7.00 al mes - Beneficios VIP)</option>
+        </select>
+
+        <!-- Bloque de Pago por Yape Mejorado (Sin código QR) -->
+        <div id="yapePaymentBlock" class="yape-box" style="display:none;">
+            <h3>📱 Pásate a Premium por Yape</h3>
+            <p style="margin: 5px 0;">Envía tu yapeo directamente al número del Comité:</p>
+            <div class="yape-number">978 051 496</div>
+            <p style="font-size:14px; margin:0 0 15px 0; opacity:0.95;">Titular: <strong>Viviana Falcón Tang</strong></p>
+
+            <label style="color:white; text-align:left;">Sube la captura de tu Voucher:</label>
+            <input type="file" id="yapeVoucherFile" accept="image/*" style="color:white; background:rgba(255,255,255,0.1); border:1px dashed #fff;">
+        </div>
+
+        <input type="email" id="regCorreo" placeholder="Correo electrónico">
+        <div class="pass-container">
+            <input type="password" id="regPassword" placeholder="Contraseña">
+            <button type="button" class="btn-eye" id="eyeReg" onclick="togglePassword('regPassword', 'eyeReg')">👁️</button>
+        </div>
+        <button class="btn-principal" onclick="registrarEstudiante()">Crear Cuenta</button>
+    </div>
+</div>
+
+<!-- REPORTAR RECICLAJE DESDE CASA -->
+<div class="card">
+    <h2>📸 Reportar Reciclaje desde Casa (Evidencia)</h2>
+    <p style="font-size:13px; color:#555; margin-bottom:15px;">
+        <strong>Regla del Testigo Peruano:</strong> Toma foto a tus botellas colocando un papel escrito a mano con tu nombre y la fecha de hoy. ¡Los usuarios Premium ganan el <strong>doble de puntos (20 por botella)</strong>!
+    </p>
+    <div class="grid" style="grid-template-columns: 1fr 1fr; gap:10px;">
+        <div>
+            <label>Cantidad de botellas:</label>
+            <input type="number" id="recycleQty" placeholder="Ej: 12" min="1" disabled>
+        </div>
+        <div>
+            <label>Tipo de plástico:</label>
+            <select id="recycleType" disabled>
+                <option value="PET">PET (Agua, Gaseosas)</option>
+                <option value="PEAD">PEAD (Envases duros de limpieza)</option>
+            </select>
+        </div>
+    </div>
+
+    <label for="recycleFile">Capturar Evidencia (Cámara o Galería):</label>
+    <input type="file" id="recycleFile" accept="image/*" onchange="previewEvidencia(event)" disabled>
+    <img id="imgPreview" class="preview-img" alt="Evidencia cargada">
+
+    <button id="btnRecycle" class="btn-principal" onclick="enviarReporteCasa()" style="margin-top:15px;" disabled>Enviar Reporte Virtual</button>
+</div>
+
+<!-- PANEL DEL ESTUDIANTE -->
+<div class="grid">
+    <div class="card">
+        <h2>⭐ Mis Estadísticas</h2>
+        <div class="stats">
+            <div class="stat"><h3 id="userPoints">0</h3><p>Puntos Eco</p></div>
+            <div class="stat"><h3 id="userBottles">0</h3><p>Total Botellas</p></div>
+        </div>
+        <p style="margin-top:15px; font-size:14px; color:#555;">Membresía actual: <strong id="userPlanText">Ninguna</strong></p>
+        
+        <button id="btnSimularAprobacion" class="btn-principal" style="background:#742273; display:none; margin-top:10px; font-size:13px; padding:6px;" onclick="simularAprobacionComite()">[Simular Validación del Yape por el Comité]</button>
+    </div>
+
+    <!-- MÓDULO DE FOTOCOPIAS E IMPRESIONES -->
+    <div class="card">
+        <h2>🖨️ Centro de Impresiones de la Promoción</h2>
+        <div id="printStatusBox" class="print-box">
+            Inicia sesión para revisar tus beneficios de impresión disponibles este mes.
+        </div>
+        <div id="uploadPrintSection" style="display:none; margin-top:10px;">
+            <label>Subir documento para imprimir (PDF, Word o Imagen):</label>
+            <input type="file" id="documentFile" accept=".pdf,.doc,.docx,image/*">
+            <button class="btn-principal" style="background:#2e7d32;" onclick="solicitarImpresion()">Solicitar Impresión al Comité</button>
+        </div>
+    </div>
+</div>
+
+<!-- BANDEJA DE CORREO ESTILO SPOTIFY -->
+<div id="emailSection" class="card" style="border: 1px solid #1db954;">
+    <h2 style="color:#1db954; margin-top:0;">📩 Notificaciones de tu Cuenta (Estilo Spotify Premium)</h2>
+    <div id="emailInbox">
+        <p style="font-size:14px; color:#666;">No tienes correos nuevos en tu bandeja.</p>
+    </div>
+    <button id="btnSimularVencimiento" class="btn-principal" style="background:#444; display:none; max-width:250px; font-size:12px; padding:6px; margin-top:15px;" onclick="simularVencimientoMembresia()">[Simular Vencimiento de 30 días]</button>
+</div>
+
+<!-- TIENDA DE CANJE DE ÚTILES ESCOLARES -->
+<div class="card">
+    <h2>🎁 Tienda de Canje Ecológica (Útiles Escolares)</h2>
+    <p style="font-size:13px; color:#555;">Usa tus puntos acumulados por reciclar en tu casa para reclamar materiales para tus clases cotidianas.</p>
+    
+    <div class="store-grid">
+        <div class="product-card">
+            <span class="tag-standard">Estándar / Premium</span>
+            <h3>Kit Lapiceros</h3>
+            <p style="font-size:12px; color:#666;">Un par de lapiceros (Azul y Negro) para tus bitácoras.</p>
+            <div class="price-tag">150 Puntos</div>
+            <button class="btn-principal" style="padding:8px;" onclick="canjearProducto('Kit Lapiceros', 150, 'ESTANDAR')">Canjear</button>
+        </div>
+        <div class="product-card">
+            <span class="tag-standard">Estándar / Premium</span>
+            <h3>Kit Diario Escolar</h3>
+            <p style="font-size:12px; color:#666;">2 lápices + 1 borrador + 1 tajador básico.</p>
+            <div class="price-tag">200 Puntos</div>
+            <button class="btn-principal" style="padding:8px;" onclick="canjearProducto('Kit Diario Escolar', 200, 'ESTANDAR')">Canjear</button>
+        </div>
+        <div class="product-card" style="border: 1px solid #ffb300; background:#fffdf7;">
+            <span class="tag-premium">👑 Exclusivo Premium</span>
+            <h3>Cuaderno Normal</h3>
+            <p style="font-size:12px; color:#666;">Cuaderno universitario normal (rayado o cuadriculado) para tus cursos.</p>
+            <div class="price-tag">500 Puntos</div>
+            <button class="btn-principal" style="padding:8px; background:#ffb300; color:#333;" onclick="canjearProducto('Cuaderno Normal', 500, 'PREMIUM')">Canjear VIP</button>
+        </div>
+        <div class="product-card" style="border: 1px solid #ffb300; background:#fffdf7;">
+            <span class="tag-premium">👑 Exclusivo Premium</span>
+            <h3>Caja de Colores</h3>
+            <p style="font-size:12px; color:#666;">Caja de colores escolares completa para mapas u organizadores.</p>
+            <div class="price-tag">800 Puntos</div>
+            <button class="btn-principal" style="padding:8px; background:#ffb300; color:#333;" onclick="canjearProducto('Caja de Colores', 800, 'PREMIUM')">Canjear VIP</button>
+        </div>
+        <div class="product-card" style="border: 2px solid #003da5; background:#f4f7fb;">
+            <span class="tag-premium" style="background:#003da5; color:white;">🔥 ¡Full Exposiciones!</span>
+            <h3>Kit Papelotes + Plumones</h3>
+            <p style="font-size:12px; color:#666;">3 papelotes blancos + un par de plumones gruesos para tus exposiciones grupales.</p>
+            <div class="price-tag">1000 Puntos</div>
+            <button class="btn-principal" style="padding:8px; background:#003da5;" onclick="canjearProducto('Kit Papelotes', 1000, 'PREMIUM')">Canjear VIP</button>
+        </div>
+    </div>
+</div>
+
+<!-- RANKINGS EN TIEMPO REAL -->
+<div class="grid">
+    <div class="card">
+        <h2>🏆 Ranking de Secciones (5° Año)</h2>
+        <ol class="rank" id="rankingAulas">
+            <li>Ninguna sección ha acumulado puntos todavía</li>
+        </ol>
+    </div>
+
+    <div class="card">
+        <h2>🥇 Alumnos Destacados</h2>
+        <ol class="rank" id="rankingEstudiantes">
+            <li>Sin registros aprobados aún.</li>
+        </ol>
+    </div>
+</div>
+
+</div>
+
+<script>
+// BASE DE DATOS LOCAL
+let usuarios = JSON.parse(localStorage.getItem('jhh_final_usuarios')) || [];
+let logueadoIndex = sessionStorage.getItem('jhh_final_logIndex') !== null ? parseInt(sessionStorage.getItem('jhh_final_logIndex')) : null;
+let fotoCargadaBase64 = "";
+
+actualizarPaneles();
+
+function togglePassword(inputId, eyeId) {
+    const input = document.getElementById(inputId);
+    const eyeBtn = document.getElementById(eyeId);
+    if (input.type === "password") {
+        input.type = "text";
+        eyeBtn.innerText = "🙈";
+    } else {
+        input.type = "password";
+        eyeBtn.innerText = "👁️";
+    }
+}
+
+function evaluarPlanRegistro() {
+    const plan = document.getElementById('regPlan').value;
+    const yapeBlock = document.getElementById('yapePaymentBlock');
+    yapeBlock.style.display = (plan === "PREMIUM") ? "block" : "none";
+}
+
+function registrarEstudiante() {
+    const nombre = document.getElementById('regNombre').value.trim();
+    const aula = document.getElementById('regAula').value;
+    const plan = document.getElementById('regPlan').value;
+    const correo = document.getElementById('regCorreo').value.trim().toLowerCase();
+    const password = document.getElementById('regPassword').value.trim();
+    const voucher = document.getElementById('yapeVoucherFile');
+
+    if (!nombre || !correo || !password) {
+        alert("⚠️ Completa todos los campos del registro.");
+        return;
+    }
+
+    if (usuarios.find(u => u.correo === correo)) {
+        alert("❌ Este correo electrónico ya está registrado.");
+        return;
+    }
+
+    if (plan === "PREMIUM" && !voucher.files[0]) {
+        alert("⚠️ Como seleccionaste Premium, debes adjuntar la captura del voucher de Yape enviado a Viviana.");
+        return;
+    }
+
+    const planFinal = (plan === "PREMIUM") ? "PREMIUM_PENDIENTE" : "ESTANDAR";
+
+    usuarios.push({
+        nombre: nombre,
+        aula: aula,
+        plan: planFinal,
+        correo: correo,
+        password: password,
+        botellas: 0,
+        puntos: 0,
+        impresionesUsadas: 0,
+        emailRecibido: false
+    });
+
+    localStorage.setItem('jhh_final_usuarios', JSON.stringify(usuarios));
+    
+    if(planFinal === "PREMIUM_PENDIENTE") {
+        alert("⏳ ¡Registro enviado! Tu cuenta estará activa como Estándar. El comité validará el Yape de Viviana en unos momentos para activar tu Premium VIP.");
+    } else {
+        alert("✅ ¡Cuenta Estándar creada con éxito! Ya puedes iniciar sesión.");
+    }
+    
+    document.getElementById('regNombre').value = '';
+    document.getElementById('regCorreo').value = '';
+    document.getElementById('regPassword').value = '';
+    document.getElementById('yapeVoucherFile').value = '';
+    document.getElementById('regPlan').value = 'ESTANDAR';
+    evaluarPlanRegistro();
+    actualizarPaneles();
+}
+
+function iniciarSesion() {
+    const correo = document.getElementById('loginCorreo').value.trim().toLowerCase();
+    const password = document.getElementById('loginPassword').value.trim();
+
+    const index = usuarios.findIndex(u => u.correo === correo && u.password === password);
+
+    if (index !== -1) {
+        logueadoIndex = index;
+        sessionStorage.setItem('jhh_final_logIndex', logueadoIndex);
+        alert(`🎉 ¡Hola, bienvenido al panel de ${usuarios[logueadoIndex].nombre}!`);
+        document.getElementById('loginCorreo').value = '';
+        document.getElementById('loginPassword').value = '';
+        actualizarPaneles();
+    } else {
+        alert("❌ El correo o la contraseña son incorrectos.");
+    }
+}
+
+function cerrarSesion() {
+    logueadoIndex = null;
+    sessionStorage.removeItem('jhh_final_logIndex');
+    actualizarPaneles();
+}
+
+function previewEvidencia(event) {
+    const file = event.target.files[0];
+    const preview = document.getElementById('imgPreview');
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            preview.style.display = "block";
+            fotoCargadaBase64 = "FOTO_OK";
+        }
+        reader.readAsDataURL(file);
+    }
+}
+
+function enviarReporteCasa() {
+    const cantidad = parseInt(document.getElementById('recycleQty').value);
+    if (isNaN(cantidad) || cantidad <= 0) {
+        alert("⚠️ Por favor, escribe una cantidad real de botellas.");
+        return;
+    }
+    if (!fotoCargadaBase64) {
+        alert("📸 No has cargado la foto con tu papel testigo.");
+        return;
+    }
+
+    const usuario = usuarios[logueadoIndex];
+    const multiplicador = (usuario.plan === "PREMIUM") ? 20 : 10;
+    const puntosAñadidos = cantidad * multiplicador;
+
+    usuario.botellas += cantidad;
+    usuario.puntos += puntosAñadidos;
+
+    localStorage.setItem('jhh_final_usuarios', JSON.stringify(usuarios));
+    alert(`🚀 ¡Reporte enviado y registrado! Sumaste +${puntosAñadidos} puntos. Mañana deja tus botellas en el contenedor físico.`);
+    
+    document.getElementById('recycleQty').value = '';
+    document.getElementById('imgPreview').style.display = "none";
+    document.getElementById('recycleFile').value = "";
+    fotoCargadaBase64 = "";
+
+    actualizarPaneles();
+}
+
+function solicitarImpresion() {
+    const usuario = usuarios[logueadoIndex];
+    const docInput = document.getElementById('documentFile');
+
+    if (!docInput.files[0]) {
+        alert("⚠️ Primero selecciona el documento que quieres imprimir.");
+        return;
+    }
+
+    if (usuario.plan !== "PREMIUM" && usuario.impresionesUsadas >= 3) {
+        alert("❌ Has alcanzado el límite de 3 impresiones de tu cuenta Estándar. Pásate a Premium por S/. 7.00 para impresiones ILIMITADAS.");
+        return;
+    }
+
+    usuario.impresionesUsadas += 1;
+    localStorage.setItem('jhh_final_usuarios', JSON.stringify(usuarios));
+    alert("🖨️ ¡Documento enviado al Comité de Impresión! Recógelo impreso a la hora del recreo.");
+    docInput.value = "";
+    actualizarPaneles();
+}
+
+function simularAprobacionComite() {
+    if (logueadoIndex === null) return;
+    const usuario = usuarios[logueadoIndex];
+    if (usuario.plan === "PREMIUM_PENDIENTE") {
+        usuario.plan = "PREMIUM";
+        usuario.emailRecibido = true;
+        localStorage.setItem('jhh_final_usuarios', JSON.stringify(usuarios));
+        alert("⭐ [Simulación del Comité]: El voucher de Yape fue revisado en el celular de Viviana y coincide perfectamente. ¡Cuenta Premium Activada!");
+        actualizarPaneles();
+    }
+}
+
+function simularVencimientoMembresia() {
+    if (logueadoIndex === null) return;
+    const usuario = usuarios[logueadoIndex];
+    if (usuario.plan === "PREMIUM") {
+        usuario.plan = "ESTANDAR";
+        usuario.impresionesUsadas = 0;
+        usuario.emailRecibido = "VENCIDO";
+        localStorage.setItem('jhh_final_usuarios', JSON.stringify(usuarios));
+        alert("⏳ [Simulación]: Pasaron los 30 días de suscripción. Tu cuenta regresa a Estándar.");
+        actualizarPaneles();
+    }
+}
+
+function canjearProducto(nombreProducto, costo, restriccion) {
+    if (logueadoIndex === null) {
+        alert("🔐 Inicia sesión primero para poder realizar canjes.");
+        return;
+    }
+
+    const usuario = usuarios[logueadoIndex];
+
+    if (restriccion === "PREMIUM" && usuario.plan !== "PREMIUM") {
+        alert("👑 Este artículo requiere de una suscripción Premium activa (S/. 7.00).");
+        return;
+    }
+
+    if (usuario.puntos < costo) {
+        alert(`❌ No tienes puntos suficientes. Te faltan ${costo - usuario.puntos} puntos.`);
+        return;
+    }
+
+    usuario.puntos -= costo;
+    localStorage.setItem('jhh_final_usuarios', JSON.stringify(usuarios));
+    alert(`🎁 ¡Canje procesado con éxito! Recoge tu "${nombreProducto}" con los encargados de la promoción mostrando tu sesión activa.`);
+    actualizarPaneles();
+}
+
+function actualizarPaneles() {
+    const userBadge = document.getElementById('userBadge');
+    const sessionCard = document.getElementById('sessionCard');
+    const printStatusBox = document.getElementById('printStatusBox');
+    const uploadPrintSection = document.getElementById('uploadPrintSection');
+    const btnSimularAprobacion = document.getElementById('btnSimularAprobacion');
+    const btnSimularVencimiento = document.getElementById('btnSimularVencimiento');
+    const emailSection = document.getElementById('emailSection');
+    const emailInbox = document.getElementById('emailInbox');
+
+    if (logueadoIndex !== null && usuarios[logueadoIndex]) {
+        const u = usuarios[logueadoIndex];
+        sessionCard.style.display = "none";
+        userBadge.style.display = "block";
+        uploadPrintSection.style.display = "block";
+        emailSection.style.display = "block";
+        
+        if(u.plan === "PREMIUM") {
+            userBadge.className = "user-badge badge-premium";
+            userBadge.innerHTML = `<span>👑 Miembro VIP: <strong>${u.nombre}</strong> (${u.aula})</span> <button onclick="cerrarSesion()" style="width:auto; padding:5px 10px; margin:0 0 0 15px; background:#c8102e; font-size:12px; color:white; border:none; border-radius:5px; cursor:pointer;">Cerrar Sesión</button>`;
+            printStatusBox.innerHTML = `<strong>✨ Beneficio Premium Activo:</strong> Tienes impresiones <strong>ILIMITADAS</strong>. Envía tus tareas y separatas cuando quieras.`;
+            printStatusBox.style.borderLeftColor = "#ffb300";
+            document.getElementById('userPlanText').innerHTML = `<span style="color:#ffb300; font-weight:bold;">👑 Premium VIP</span>`;
+            btnSimularAprobacion.style.display = "none";
+            btnSimularVencimiento.style.display = "block";
+        } else if (u.plan === "PREMIUM_PENDIENTE") {
+            userBadge.className = "user-badge";
+            userBadge.innerHTML = `<span>⏳ Verificando Pago: <strong>${u.nombre}</strong></span> <button onclick="cerrarSesion()" style="width:auto; padding:5px 10px; margin:0 0 0 15px; background:#c8102e; font-size:12px; color:white; border:none; border-radius:5px; cursor:pointer;">Cerrar Sesión</button>`;
+            printStatusBox.innerHTML = `<strong>📋 Cuenta en Espera:</strong> Tu Yape está en revisión por el comité. Temporalmente tienes el límite Estándar de 3 impresiones.`;
+            printStatusBox.style.borderLeftColor = "#ccc";
+            document.getElementById('userPlanText').innerText = "Premium (Pendiente de Aprobación)";
+            btnSimularAprobacion.style.display = "block";
+            btnSimularVencimiento.style.display = "none";
+        } else {
+            userBadge.className = "user-badge";
+            userBadge.innerHTML = `<span>👤 Alumno: <strong>${u.nombre}</strong> (${u.aula})</span> <button onclick="cerrarSesion()" style="width:auto; padding:5px 10px; margin:0 0 0 15px; background:#c8102e; font-size:12px; color:white; border:none; border-radius:5px; cursor:pointer;">Cerrar Sesión</button>`;
+            printStatusBox.innerHTML = `<strong>📋 Cuenta Estándar:</strong> Te quedan <strong>${3 - u.impresionesUsadas} de 3</strong> impresiones gratis este mes.`;
+            printStatusBox.style.borderLeftColor = "#c8102e";
+            document.getElementById('userPlanText').innerText = "Estándar (Gratuito)";
+            btnSimularAprobacion.style.display = "none";
+            btnSimularVencimiento.style.display = "none";
+        }
+
+        if (u.emailRecibido === true) {
+            emailInbox.innerHTML = `
+                <div class="email-container" style="display:block;">
+                    <div class="email-header">
+                        <p class="email-title">👑 ¡Bienvenido a Juntos Haremos Historia PREMIUM!</p>
+                        <small>De: comite.promocion@colegio.edu.pe • Para: ${u.correo}</small>
+                    </div>
+                    <div class="email-body">
+                        ¡Hola, <strong>${u.nombre}</strong>! 🎉<br><br>
+                        Hemos recibido y verificado con éxito tu yapeo de <strong>S/. 7.00</strong> enviado a Viviana Falcón Tang. ¡Ya eres oficialmente un miembro VIP de la promoción! ✨<br><br>
+                        A partir de hoy, tus beneficios premium ya están activos en la plataforma:<br>
+                        • 🚀 <strong>Multiplicador Eco:</strong> ¡Cada botella que reportes desde casa ahora te da el <strong>doble de puntos (20 puntos por botella)</strong>!<br>
+                        • 🖨️ <strong>Impresiones Ilimitadas:</strong> Olvídate de buscar fotocopiadoras fuera. Sube tus archivos a la web y recógelos impresos en el recreo.<br>
+                        • 🎁 <strong>Acceso a la Zona VIP:</strong> Ya puedes canjear tus puntos por Cuadernos Universitarios, Cajas de Colores y el <strong>Kit de Exposiciones (Papelotes + Plumones gruesos)</strong> para tus trabajos grupales.<br><br>
+                        <em>Tu suscripción vence en 30 días. Te avisaremos por este medio cuando falte poco para que venza y evitar que tu cuenta se cancele y regrese al plan Estándar.</em><br><br>
+                        ¡Gracias por apoyar los fondos de la promo y cuidar el planeta!<br>
+                        <strong>— El Comité de 5to de Secundaria ♻️</strong>
+                    </div>
+                </div>`;
+        } else if (u.emailRecibido === "VENCIDO") {
+            emailInbox.innerHTML = `
+                <div class="email-container" style="display:block;">
+                    <div class="email-header">
+                        <p class="email-title" style="color:#c8102e;">⚠️ Tu suscripción Premium ha vencido</p>
+                        <small>De: comite.promocion@colegio.edu.pe • Para: ${u.correo}</small>
+                    </div>
+                    <div class="email-body" style="border-left-color: #c8102e;">
+                        Hola, <strong>${u.nombre}</strong>.<br><br>
+                        Te informamos que han transcurrido los 30 días de tu suscripción mensual. Tu cuenta ha sido restablecida de manera automática al <strong>Plan Estándar (Gratuito)</strong>.<br><br>
+                        A partir de este momento, tus botellas volverán a otorgar los 10 puntos normales y tu beneficio de fotocopias se ha limitado nuevamente a un máximo de 3 impresiones mensuales.<br><br>
+                        Para volver a gozar de los beneficios VIP y seguir apoyando a los fondos de la promoción, realiza tu renovación yapeando S/. 7.00 a Viviana Falcón Tang y registrando tu nuevo voucher.<br><br>
+                        <strong>— El Comité de 5to de Secundaria ♻️</strong>
+                    </div>
+                </div>`;
+        } else {
+            emailInbox.innerHTML = `<p style="font-size:14px; color:#666;">No tienes correos nuevos en tu bandeja.</p>`;
+        }
+
+        document.getElementById('recycleQty').disabled = false;
+        document.getElementById('recycleFile').disabled = false;
+        document.getElementById('btnRecycle').disabled = false;
+        
+        document.getElementById('userPoints').innerText = u.puntos;
+        document.getElementById('userBottles').innerText = u.botellas;
+    } else {
+        sessionCard.style.display = "block";
+        userBadge.style.display = "none";
+        uploadPrintSection.style.display = "none";
+        emailSection.style.display = "none";
+        btnSimularAprobacion.style.display = "none";
+        btnSimularVencimiento.style.display = "none";
+        
+        document.getElementById('recycleQty').disabled = true;
+        document.getElementById('recycleFile').disabled = true;
+        document.getElementById('btnRecycle').disabled = true;
+        
+        document.getElementById('userPoints').innerText = "0";
+        document.getElementById('userBottles').innerText = "0";
+        document.getElementById('userPlanText').innerText = "Ninguna";
+        printStatusBox.innerHTML = "Inicia sesión para revisar tus beneficios de impresión disponibles este mes.";
+        printStatusBox.style.borderLeftColor = "#ccc";
+    }
+
+    renderRankings();
+}
+
+function renderRankings() {
+    const listaEstudiantes = document.getElementById('rankingEstudiantes');
+    let copiaEstudiantes = [...usuarios];
+    copiaEstudiantes.sort((a, b) => b.puntos - a.puntos);
+    let alumnosConPuntos = copiaEstudiantes.filter(u => u.puntos > 0);
+
+    if (alumnosConPuntos.length === 0) {
+        listaEstudiantes.innerHTML = "<li>Sin actividad de reciclaje aún.</li>";
+    } else {
+        listaEstudiantes.innerHTML = alumnosConPuntos.slice(0, 5).map(u => `<li>${u.nombre} (${u.aula}) - <strong>${u.puntos} pts</strong></li>`).join('');
+    }
+
+    const listaAulas = document.getElementById('rankingAulas');
+    let resumenAulas = {
+        "5° SÓCRATES": 0, "5° TALES DE MILETO": 0, "5° TOMÁS DE AQUINO": 0,
+        "5° FRIEDRICH NIETZSCHE": 0, "5° NICOLÁS COPÉRNICO": 0, "5° ARISTÓTELES": 0
+    };
+
+    usuarios.forEach(u => {
+        if (resumenAulas[u.aula] !== undefined) resumenAulas[u.aula] += u.puntos;
+    });
+
+    let arregloAulas = [];
+    for (let aula in resumenAulas) { arregloAulas.push({ aula: aula, puntos: resumenAulas[aula] }); }
+    arregloAulas.sort((a, b) => b.puntos - a.puntos);
+
+    let aulasActivas = arregloAulas.filter(a => a.puntos > 0);
+
+    if (aulasActivas.length === 0) {
+        listaAulas.innerHTML = "<li>Ninguna sección ha acumulado puntos todavía</li>";
+    } else {
+        listaAulas.innerHTML = aulasActivas.map((a, index) => `<li>${index + 1}° Lugar: <strong>${a.aula}</strong> con <strong>${a.puntos} pts</strong></li>`).join('');
+    }
+}
+</script>
+</body>
+</html>
+</html>
